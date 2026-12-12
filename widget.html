@@ -560,6 +560,15 @@
 #mse-root .mse-warnres{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(239,65,80,.12);border:1px solid rgba(239,65,80,.4);font-size:13.5px;color:#ffd0d5}
 #mse-root .mse-tbar2{height:10px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:6px}
 #mse-root .mse-tbar2 i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#C8A84B,#EF4150);transition:width 1.2s ease}
+#mse-root .mse-logo-wm{display:none !important}
+#mse-root .mse-por3d{position:absolute;inset:5px;border-radius:50%;overflow:hidden;opacity:0;transition:opacity .8s ease;pointer-events:none;
+  background:radial-gradient(circle at 50% 35%,#ffffff 0%,#e9eef5 60%,#cfd9e6 100%)}
+#mse-root .mse-por3d.ready{opacity:1}
+#mse-root .mse-por3d canvas{width:100% !important;height:100% !important;display:block}
+#mse-root .mse-hero-por{animation:mse-halo 4.5s ease-in-out infinite}
+#mse-root .mse-hero-por>span,#mse-root .mse-hero-por .mse-play3d{z-index:3}
+@keyframes mse-halo{0%,100%{box-shadow:0 0 0 0 rgba(200,168,75,.0),0 18px 50px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 10px rgba(200,168,75,.10),0 18px 50px rgba(0,0,0,.35)}}
+@media (prefers-reduced-motion:reduce){#mse-root .mse-hero-por{animation:none}}
 #mse-root .mse-confeti{position:fixed;inset:0;z-index:2147483100;pointer-events:none}
 @media (max-width:960px){#mse-root .mse-tools{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}#mse-root .mse-rail .mse-railbtns,#mse-root .mse-rail .mse-tools,#mse-root .mse-rail .mse-salidas{grid-column:1 / -1}#mse-root .mse-rail .mse-railbtns button{min-width:0}}
 @media (max-width:640px){#mse-root .mse-tools{grid-template-columns:1fr 1fr}#mse-root .mse-np-fab{right:14px;bottom:14px}#mse-root .mse-np{right:14px;bottom:76px}}
@@ -1051,7 +1060,7 @@
         (prom != null ? '<div class="mse-hstat"><b>' + prom + '%</b><span>Tu promedio</span></div>' : '') +
         '<div class="mse-hstat btn" id="mse-mipanel" role="button"><b><svg width="22" height="20" viewBox="0 0 24 22" style="display:block"><path d="M2 20h20M4 15l5-6 4 3 7-9" stroke="#C8A84B" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>Mi progreso y errores</span></div></div>' +
         (r.vistaPrevia ? '<div class="mse-prevnote">Vista previa de profesor: ves también los simulacros ocultos. Tus alumnos solo ven los publicados.</div>' : '') +
-        '</div><div class="mse-hero-por" id="mse-por" title="Ver el saludo del Dr. Abdi" style="cursor:pointer"><b class="mse-play3d">&#9654; Saludo</b><img alt="" draggable="false" src="' + foto() + '"><span>' + esc(CFG.INSTRUCTOR) + '</span></div></div>';
+        '</div><div class="mse-hero-por" id="mse-por" title="Ver el saludo del Dr. Abdi" style="cursor:pointer"><b class="mse-play3d">&#9654; Saludo</b><img alt="" draggable="false" src="' + foto() + '"><div class="mse-por3d" id="mse-por3d"></div><span>' + esc(CFG.INSTRUCTOR) + '</span></div></div>';
       var ORDEN = ['Primer parcial','Segundo parcial','Tercer parcial','Cuarto parcial','Global','Extraordinario'];
       var ACC = { 'Primer parcial':'#5aa9ff', 'Segundo parcial':'#C8A84B', 'Tercer parcial':'#22B573', 'Cuarto parcial':'#b18cff', 'Global':'#EF4150', 'Extraordinario':'#ff9f43' };
       list.sort(function(a, b){
@@ -1118,6 +1127,7 @@
       }
       enlaza($view);
       if (el('mse-por')) el('mse-por').onclick = function(){ S.holaVisto = false; bienvenida(viewCatalog); };
+      if (el('mse-por3d')) { try { if (S.hero3d) S.hero3d.cerrar(); } catch(e){} S.hero3d = escena3D(el('mse-por3d'), true); }
       Array.prototype.forEach.call($view.querySelectorAll('.mse-tab'), function(t){
         t.onclick = function(){ S.tab = t.getAttribute('data-g'); S.q = ''; if (el('mse-q')) el('mse-q').value = '';
           Array.prototype.forEach.call($view.querySelectorAll('.mse-tab'), function(x){ x.className = 'mse-tab' + (x === t ? ' on' : ''); }); pinta(); };
@@ -1663,7 +1673,7 @@
   function soportaWebGL(){
     try { var c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch(e){ return false; }
   }
-  function escena3D(stage){
+  function escena3D(stage, cerca){
     var vivo = true, ctl = { salto:function(){}, cerrar:function(){ vivo = false; } };
     if (!CFG.MODELO_3D || !soportaWebGL()) return ctl;
     cargar3D().then(function(M){
@@ -1676,8 +1686,8 @@
       renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
       stage.appendChild(renderer.domElement);
       var scene = new T.Scene();
-      var cam = new T.PerspectiveCamera(30, w / h, 0.1, 50);
-      cam.position.set(0, 1.1, 3.95); cam.lookAt(0, 0.96, 0);
+      var cam = new T.PerspectiveCamera(cerca ? 24 : 30, w / h, 0.1, 50);
+      if (cerca) { cam.position.set(0, 1.5, 3.0); cam.lookAt(0, 1.42, 0); } else { cam.position.set(0, 1.1, 3.95); cam.lookAt(0, 0.96, 0); }
       scene.add(new T.HemisphereLight(0xdfe9ff, 0x2a1d10, 1.25));
       var key = new T.DirectionalLight(0xffffff, 2.2); key.position.set(1.6, 3, 2.4); scene.add(key);
       var rim = new T.DirectionalLight(0xC8A84B, 1.6); rim.position.set(-2.2, 2.2, -2); scene.add(rim);
@@ -1703,7 +1713,7 @@
         stage.className += ' ready';
         var clock = new T.Clock(), raf = 0;
         (function loop(){
-          if (!vivo) { renderer.dispose(); draco.dispose(); return; }
+          if (!vivo || !stage.isConnected) { vivo = false; renderer.dispose(); draco.dispose(); window.removeEventListener('resize', ajustar); return; }
           raf = requestAnimationFrame(loop);
           var t = clock.getDelta(); mixer.update(Math.min(t, 0.05));
           model.rotation.y = -0.12 + Math.sin(clock.elapsedTime * 0.35) * 0.06;
