@@ -306,6 +306,48 @@
 
 #mse-root .mse-qcard{padding:30px 34px 26px;min-height:560px}
 #mse-root .mse-qhead{margin-bottom:20px}
+#mse-root .mse-hpanel{margin-left:auto;align-self:center}
+#mse-root .mse-hstat.btn{cursor:pointer;background:linear-gradient(135deg,rgba(200,168,75,.3),rgba(239,65,80,.22));border-color:rgba(200,168,75,.45);transition:transform .15s}
+#mse-root .mse-hstat.btn:hover{transform:translateY(-2px)}
+#mse-root .mse-kpis6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:20px 0 6px}
+#mse-root .mse-k6{padding:14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+#mse-root .mse-k6 b{display:block;font:700 22px 'JetBrains Mono',monospace;color:#fff}
+#mse-root .mse-k6 span{font-size:12px;color:var(--mut)}
+#mse-root .mse-k6.warn b{color:#ff9aa4}
+#mse-root .mse-pgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-top:14px}
+#mse-root .mse-pbox{padding:16px 18px;border-radius:18px;background:rgba(2,26,54,.45);border:1px solid rgba(255,255,255,.09);min-width:0}
+#mse-root .mse-pbox-h{font:700 12px 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+#mse-root .mse-chart{width:100%;height:auto;display:block}
+#mse-root .mse-chart text{font:600 11px 'Plus Jakarta Sans',sans-serif;fill:rgba(244,247,251,.6)}
+#mse-root .mse-radar{max-width:400px;margin:0 auto}
+#mse-root .mse-radar text{font-size:13px;fill:rgba(244,247,251,.8)}
+#mse-root .mse-act{display:grid;grid-template-columns:repeat(14,1fr);gap:5px;height:110px;align-items:end}
+#mse-root .mse-act div{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:4px}
+#mse-root .mse-act i{width:100%;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#C8A84B,#EF4150);display:block}
+#mse-root .mse-act span{font-size:10px;color:var(--mut)}
+#mse-root .mse-errs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#mse-root .mse-err{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-left:3px solid #EF4150}
+#mse-root .mse-err-h{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+#mse-root .mse-err-h small{color:var(--mut);font-size:12px;text-align:right}
+#mse-root .mse-err-q{margin:0 0 8px;font-size:15px;line-height:1.45;color:#fff}
+#mse-root .mse-err-a{font-size:14px;color:#9be7c4}
+#mse-root .mse-err-k{margin-top:6px;font-size:13px;color:var(--mut);line-height:1.45}
+#mse-root .mse-recu{position:fixed;right:22px;bottom:22px;z-index:2147483000;width:min(370px,calc(100vw - 32px));padding:16px 16px 14px;border-radius:20px;
+  background:linear-gradient(160deg,rgba(9,40,82,.97),rgba(2,22,46,.97));border:1px solid rgba(200,168,75,.4);box-shadow:0 18px 50px rgba(0,0,0,.45);color:#F4F7FB;
+  transform:translateY(24px) scale(.97);opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+#mse-root .mse-recu.show{transform:none;opacity:1;pointer-events:auto}
+#mse-root .mse-recu-x{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer;line-height:1}
+#mse-root .mse-recu-h{display:flex;gap:10px;align-items:center;margin-bottom:10px;padding-right:18px}
+#mse-root .mse-recu-h img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--gold)}
+#mse-root .mse-recu-h b{font-size:14px;display:block;margin-top:2px}
+#mse-root .mse-recu-q{margin:0 0 8px;font-size:14px;line-height:1.45}
+#mse-root .mse-recu-a{font-size:13px;color:#9be7c4}
+#mse-root .mse-recu-k{font-size:13px;color:var(--mut);margin-top:6px;line-height:1.45}
+#mse-root .mse-recu-b{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+#mse-root .mse-recu-b button{appearance:none;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:8px 14px;font:600 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+#mse-root .mse-recu-b button.on{background:var(--red);border-color:var(--red)}
+@media (max-width:900px){#mse-root .mse-kpis6{grid-template-columns:repeat(3,minmax(0,1fr))}#mse-root .mse-pgrid,#mse-root .mse-errs{grid-template-columns:1fr}}
+@media (max-width:520px){#mse-root .mse-kpis6{grid-template-columns:repeat(2,minmax(0,1fr))}#mse-root .mse-recu{right:16px;bottom:16px}}
 #mse-root .mse-chipq.mse-chipm{background:linear-gradient(135deg,rgba(200,168,75,.28),rgba(200,168,75,.12));color:#F3E2A6;letter-spacing:.04em}.mse-chipq{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:999px;background:rgba(2,16,34,.4);border:1px solid rgba(255,255,255,.12);font:700 12px 'JetBrains Mono',monospace;color:#fff}
 #mse-root .mse-chipq em{font-style:normal;display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 6px;border-radius:999px;background:linear-gradient(135deg,#f1dc9a,var(--gold));color:var(--navy2)}
 #mse-root .mse-tema{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.16em;color:var(--gold);margin-bottom:12px;padding:5px 12px;border-radius:999px;background:rgba(200,168,75,.1);border:1px solid rgba(200,168,75,.28)}
@@ -718,7 +760,8 @@
         '<h1 class="mse-h1" style="margin-top:10px">' + (nom ? 'Hola, <em>' + esc(nom) + '</em>.<br>' : '') + 'Hoy toca practicar.</h1><p class="mse-p" style="max-width:520px">' +
         (list.length ? 'Elige un simulacro. Cada intento te presenta las preguntas en orden distinto y al final te digo exactamente qué temas reforzar.' : 'Por ahora no hay simulacros activos en esta materia. En cuanto abra uno, aparecerá aquí.') + '</p>' +
         '<div class="mse-hstats"><div class="mse-hstat"><b>' + list.length + '</b><span>Simulacros</span></div><div class="mse-hstat"><b>' + hechos.length + '</b><span>Presentados</span></div>' +
-        (prom != null ? '<div class="mse-hstat"><b>' + prom + '%</b><span>Tu promedio</span></div>' : '') + '</div>' +
+        (prom != null ? '<div class="mse-hstat"><b>' + prom + '%</b><span>Tu promedio</span></div>' : '') +
+        '<div class="mse-hstat btn" id="mse-mipanel" role="button"><b><svg width="22" height="20" viewBox="0 0 24 22" style="display:block"><path d="M2 20h20M4 15l5-6 4 3 7-9" stroke="#C8A84B" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>Mi progreso y errores</span></div></div>' +
         (r.vistaPrevia ? '<div class="mse-prevnote">Vista previa de profesor: ves también los simulacros ocultos. Tus alumnos solo ven los publicados.</div>' : '') +
         '</div><div class="mse-hero-por" id="mse-por" title="Ver el saludo del Dr. Abdi" style="cursor:pointer"><b class="mse-play3d">&#9654; Saludo</b><img alt="" draggable="false" src="' + foto() + '"><span>' + esc(CFG.INSTRUCTOR) + '</span></div></div>';
       var ORDEN = ['Primer parcial','Segundo parcial','Tercer parcial','Cuarto parcial','Global','Extraordinario'];
@@ -797,6 +840,8 @@
       });
       if (el('mse-q')) el('mse-q').oninput = function(){ S.q = this.value; pinta(); };
       pinta();
+      if (el('mse-mipanel')) el('mse-mipanel').onclick = function(){ cierraRecu(); viewPanel(); };
+      recordarCatalogo();
     }).catch(function(){ viewError('No pudimos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.'); });
   }
 
@@ -818,6 +863,128 @@
   try { S.modoResp = localStorage.getItem('mse_modo') || 'normal'; } catch(e){ S.modoResp = 'normal'; }
   function setModo(m){ S.modoResp = m; try { localStorage.setItem('mse_modo', m); } catch(e){} }
 
+  /* ================= PANEL DEL ALUMNO + RECORDATORIOS ================= */
+  function cargaPanel(fresco){
+    if (S.panel && !fresco && !S.panelViejo) return Promise.resolve(S.panel);
+    return api({ action:'MI_PANEL', clave:CFG.CLAVE, email:S.user.email, fresco: !!(fresco || S.panelViejo) }).then(function(r){
+      if (r && r.ok) { S.panel = r; S.panelViejo = false; }
+      return S.panel;
+    }).catch(function(){ return S.panel || null; });
+  }
+  function svgLinea(serie){
+    var W = 560, H = 200, pl = 34, pr = 12, pt = 14, pb = 26, n = serie.length;
+    if (!n) return '';
+    var x = function(i){ return pl + (n === 1 ? (W - pl - pr) / 2 : i * (W - pl - pr) / (n - 1)); }, y = function(v){ return pt + (100 - v) * (H - pt - pb) / 100; };
+    var g = '';
+    [0, 25, 50, 75, 100].forEach(function(v){ g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="rgba(255,255,255,.08)"/><text x="' + (pl - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + '</text>'; });
+    g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(60) + '" y2="' + y(60) + '" stroke="rgba(200,168,75,.55)" stroke-dasharray="4 5"/><text x="' + (W - pr) + '" y="' + (y(60) - 6) + '" text-anchor="end" fill="#C8A84B">meta 60</text>';
+    var pts = serie.map(function(s, i){ return x(i) + ',' + y(s.pct); }).join(' ');
+    var area = 'M' + x(0) + ',' + y(0) + ' L' + serie.map(function(s, i){ return x(i) + ',' + y(s.pct); }).join(' L') + ' L' + x(n - 1) + ',' + y(0) + ' Z';
+    var dots = serie.map(function(s, i){ return '<circle cx="' + x(i) + '" cy="' + y(s.pct) + '" r="4.5" fill="' + (s.pct >= 60 ? '#22B573' : '#EF4150') + '" stroke="#0b2346" stroke-width="2"><title>' + esc(s.titulo) + ': ' + s.pct + '%</title></circle>'; }).join('');
+    return '<svg class="mse-chart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="mse-ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8A84B" stop-opacity=".35"/><stop offset="1" stop-color="#C8A84B" stop-opacity="0"/></linearGradient></defs>' +
+      g + '<path d="' + area + '" fill="url(#mse-ga)"/><polyline points="' + pts + '" fill="none" stroke="#C8A84B" stroke-width="2.5" stroke-linejoin="round"/>' + dots + '</svg>';
+  }
+  function svgRadar(temas){
+    var T = temas.slice(0, 8), n = T.length, W = 320, c = W / 2, R = 108;
+    if (n < 3) return '';
+    var pt = function(i, v){ var a = -Math.PI / 2 + i * 2 * Math.PI / n, r = R * v / 100; return [c + r * Math.cos(a), c + r * Math.sin(a)]; };
+    var g = '';
+    [25, 50, 75, 100].forEach(function(v){ g += '<polygon points="' + T.map(function(_, i){ return pt(i, v).join(','); }).join(' ') + '" fill="none" stroke="rgba(255,255,255,' + (v === 100 ? '.18' : '.08') + ')"/>'; });
+    T.forEach(function(t, i){ var p = pt(i, 100), q = pt(i, 122), anc = Math.abs(q[0] - c) < 8 ? 'middle' : (q[0] > c ? 'start' : 'end');
+      var nom = String(t.tema); if (nom.length > 18) nom = nom.slice(0, 17) + '…';
+      g += '<line x1="' + c + '" y1="' + c + '" x2="' + p[0] + '" y2="' + p[1] + '" stroke="rgba(255,255,255,.08)"/><text x="' + q[0] + '" y="' + (q[1] + 4) + '" text-anchor="' + anc + '">' + esc(nom) + '</text>'; });
+    var poly = T.map(function(t, i){ return pt(i, Math.max(4, t.pct)).join(','); }).join(' ');
+    var dots = T.map(function(t, i){ var p = pt(i, Math.max(4, t.pct)); return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.5" fill="#EF4150"><title>' + esc(t.tema) + ': ' + t.pct + '%</title></circle>'; }).join('');
+    return '<svg class="mse-chart mse-radar" viewBox="-70 -16 460 352">' + g + '<polygon points="' + poly + '" fill="rgba(239,65,80,.28)" stroke="#EF4150" stroke-width="2"/>' + dots + '</svg>';
+  }
+  function barrasTemas(temas){
+    return temas.slice().sort(function(a, b){ return a.pct - b.pct; }).slice(0, 8).map(function(t){
+      var c = t.pct >= 75 ? '#22B573' : (t.pct >= 60 ? '#C8A84B' : '#EF4150');
+      return '<div class="mse-trow"><span>' + esc(t.tema) + '</span><div class="mse-tbar"><i style="width:' + t.pct + '%;background:' + c + '"></i></div><b>' + t.pct + '%</b><small>' + t.ok + '/' + t.n + '</small></div>';
+    }).join('');
+  }
+  function actividadHTML(a){
+    var mx = Math.max.apply(null, a.concat([1])), dias = ['D','L','M','M','J','V','S'], hoy = new Date().getDay();
+    return '<div class="mse-act">' + a.map(function(v, i){ var d = dias[(hoy - (13 - i) + 70) % 7];
+      return '<div title="' + v + ' respuestas"><i style="height:' + Math.max(4, Math.round(v * 100 / mx)) + '%;' + (v ? '' : 'background:rgba(255,255,255,.1)') + '"></i><span>' + d + '</span></div>'; }).join('') + '</div>';
+  }
+  function errorCard(e, conBoton){
+    return '<div class="mse-err"><div class="mse-err-h"><span class="mse-tag">' + esc(e.tema || 'Repaso') + '</span><small>' + esc(String(e.titulo).replace(/^.*·\s*/, '')) + (e.veces > 1 ? ' · fallada ' + e.veces + ' veces' : '') + '</small></div>' +
+      '<p class="mse-err-q">' + esc(e.pregunta) + '</p><div class="mse-err-a"><b>Respuesta:</b> ' + esc(e.correcta) + '</div>' +
+      (e.clave ? '<div class="mse-err-k">' + esc(e.clave) + '</div>' : '') + '</div>';
+  }
+  function viewPanel(){
+    $view.innerHTML = '<div class="mse-spin"></div>';
+    cargaPanel(true).then(function(P){
+      if (!P) return viewError('No pudimos cargar tu progreso. Inténtalo de nuevo.');
+      var R = P.resumen, nom = (S.user.nombre || '').split(/\s+/)[0] || '';
+      var html = '<div class="mse-glass mse-card mse-panel">' +
+        '<div class="mse-row" style="justify-content:space-between;align-items:flex-start"><div><div class="mse-kicker">' + esc(CFG.MATERIA) + ' · Mi progreso</div>' +
+        '<h1 class="mse-h1" style="margin-top:8px">' + (nom ? esc(nom) + ', así' : 'Así') + ' vas.</h1></div><button class="mse-btn mse-btn-ghost mse-btn-sm" id="mse-pback">&#8592; Simulacros</button></div>';
+      if (!R.intentos) {
+        html += '<div class="mse-say mse-doc"><img alt="" draggable="false" src="' + foto() + '"><div><div class="mse-who">' + esc(CFG.INSTRUCTOR) + '</div><p class="mse-p" style="margin:0;color:#F4F7FB">Aún no terminas ningún simulacro. Cuando termines el primero, aquí verás tu avance, tus temas fuertes y débiles, y las preguntas que te conviene repasar.</p></div></div></div>';
+        $view.innerHTML = html; el('mse-pback').onclick = viewCatalog; return;
+      }
+      html += '<div class="mse-kpis6">' +
+        [[R.intentos, 'Simulacros terminados'], [R.examenes + '/' + R.disponibles, 'Exámenes distintos'], [R.promedio + '%', 'Promedio'], [R.mejor + '%', 'Mejor resultado'],
+         [(R.aciertoGlobal != null ? R.aciertoGlobal + '%' : '–'), 'Aciertos totales'], [R.pendientes, 'Errores por corregir']].map(function(k, i){
+          return '<div class="mse-k6' + (i === 5 && R.pendientes ? ' warn' : '') + '"><b>' + k[0] + '</b><span>' + k[1] + '</span></div>'; }).join('') + '</div>' +
+        '<div class="mse-pgrid"><div class="mse-pbox"><div class="mse-pbox-h">Tu calificación en cada intento</div>' + svgLinea(P.serie) + '</div>' +
+        '<div class="mse-pbox"><div class="mse-pbox-h">Dominio por tema</div>' + (P.temas.length >= 3 ? svgRadar(P.temas) : '') + '</div></div>' +
+        '<div class="mse-pgrid"><div class="mse-pbox"><div class="mse-pbox-h">Temas que más te cuestan</div>' + barrasTemas(P.temas) + '</div>' +
+        '<div class="mse-pbox"><div class="mse-pbox-h">Tu constancia · últimos 14 días</div>' + actividadHTML(P.actividad || []) +
+          '<p class="mse-p" style="margin:12px 0 0;font-size:14px">' + (R.corregidas ? 'Ya corregiste <b style="color:#22B573">' + R.corregidas + '</b> pregunta' + (R.corregidas > 1 ? 's' : '') + ' que antes fallabas. Así se aprende.' : 'Cada pregunta que repases y aciertes desaparecerá de tu lista de errores.') + '</p></div></div>';
+      var ids = Object.keys(P.repasar || {});
+      html += '<div class="mse-kicker" style="margin:26px 0 10px">Errores por corregir' + (R.pendientes ? ' (' + R.pendientes + ')' : '') + '</div>';
+      if (ids.length) {
+        html += '<div class="mse-row" style="gap:8px;flex-wrap:wrap;margin-bottom:14px">' + ids.map(function(id){
+          var t = (P.errores.filter(function(e){ return e.examId === id; })[0] || {}).titulo || id;
+          return '<button class="mse-btn mse-btn-sm" data-rep="' + esc(id) + '">Repasar ' + P.repasar[id].length + ' de ' + esc(String(t).replace(/^.*·\s*/, '')) + '</button>'; }).join('') + '</div>';
+        html += '<div class="mse-errs">' + P.errores.map(function(e){ return errorCard(e); }).join('') + '</div>';
+      } else html += '<p class="mse-p">No tienes errores pendientes. Excelente trabajo.</p>';
+      html += '</div>';
+      $view.innerHTML = html;
+      el('mse-pback').onclick = viewCatalog;
+      Array.prototype.forEach.call($view.querySelectorAll('[data-rep]'), function(b){ b.onclick = function(){ var id = b.getAttribute('data-rep'); start(id, P.repasar[id]); }; });
+    });
+  }
+  // Ventanita del Dr. Abdi que recuerda un error pasado
+  function recordatorio(lista, intro, accion){
+    if (!lista || !lista.length) return;
+    var i = 0, box = el('mse-recu');
+    if (!box) { box = document.createElement('div'); box.id = 'mse-recu'; box.className = 'mse-recu'; root.appendChild(box); }
+    function pinta(){
+      var e = lista[i % lista.length];
+      box.innerHTML = '<button class="mse-recu-x" aria-label="Cerrar">&#215;</button><div class="mse-recu-h"><img alt="" draggable="false" src="' + foto() + '"><div><div class="mse-who">' + esc(CFG.INSTRUCTOR) + '</div><b>' + esc(intro) + '</b></div></div>' +
+        '<p class="mse-recu-q">' + esc(e.pregunta.length > 150 ? e.pregunta.slice(0, 148) + '…' : e.pregunta) + '</p>' +
+        '<div class="mse-recu-a">Respuesta: <b>' + esc(e.correcta) + '</b></div>' + (e.clave ? '<div class="mse-recu-k">Recuerda: ' + esc(e.clave) + '</div>' : '') +
+        '<div class="mse-recu-b">' + (lista.length > 1 ? '<button data-r="otro">Otro (' + ((i % lista.length) + 1) + '/' + lista.length + ')</button>' : '') +
+        (accion ? '<button data-r="ir" class="on">' + esc(accion.t) + '</button>' : '') + '</div>';
+      box.className = 'mse-recu show';
+      box.querySelector('.mse-recu-x').onclick = function(){ box.className = 'mse-recu'; };
+      var o = box.querySelector('[data-r="otro"]'); if (o) o.onclick = function(){ i++; pinta(); };
+      var g = box.querySelector('[data-r="ir"]'); if (g) g.onclick = function(){ box.className = 'mse-recu'; accion.fn(); };
+    }
+    pinta();
+  }
+  function cierraRecu(){ var b = el('mse-recu'); if (b) b.className = 'mse-recu'; }
+  function recordarCatalogo(){
+    if (S.recuVisto || !S.user || !S.user.email) return;
+    cargaPanel().then(function(P){
+      if (!P || !P.errores || !P.errores.length || S.recuVisto) return;
+      if (!$view.querySelector('.mse-hero')) return;   // ya no está en el inicio
+      S.recuVisto = true;
+      setTimeout(function(){ if ($view.querySelector('.mse-hero')) recordatorio(P.errores.slice(0, 6), 'La última vez fallaste esta pregunta', { t:'Ver mi progreso', fn:viewPanel }); }, 1200);
+    });
+  }
+  function recordarExamen(ex){
+    var P = S.panel; if (!P || !P.errores) return;
+    var mios = P.errores.filter(function(e){ return e.examId === ex.examId; });
+    if (!mios.length) return;
+    var n = (P.repasar[ex.examId] || []).length;
+    recordatorio(mios, 'En este examen tienes ' + n + ' pregunta' + (n > 1 ? 's' : '') + ' por corregir', { t:'Repasar solo esas', fn:function(){ start(ex.examId, P.repasar[ex.examId]); } });
+  }
+
   function viewIntro(ex){
     var modos = '';
     Object.keys(MODOS).forEach(function(k){
@@ -834,7 +1001,7 @@
         (ex.cierra && cierraEn(ex.cierra) ? '<span class="mse-pill mse-pill-red">' + cierraEn(ex.cierra) + '</span>' : '') + '</div>' +
       (ex.mio ? '<div class="mse-best">Tu mejor resultado: <b>' + ex.mio.mejor + '%</b> en ' + ex.mio.intentos + ' intento(s). Vamos por más.</div>' : '') +
       '<div class="mse-kicker" style="margin:22px 0 10px">¿Cómo quieres responder?</div><div class="mse-modes">' + modos + '</div>' +
-      '<div class="mse-say mse-doc mse-doc-lg"><img alt="" draggable="false" src="' + foto() + '"><div><div class="mse-who">' + esc(CFG.INSTRUCTOR) + '</div><p class="mse-p" style="margin:0;color:#F4F7FB">Lee con calma, razona cada opción y revisa mi retroalimentación antes de avanzar. Antes de enviar cada respuesta te voy a preguntar qué tan seguro estás: sé honesto, así detectamos qué conceptos necesitas reforzar.</p></div></div>' +
+      '<div class="mse-say mse-doc mse-doc-lg"><img alt="" draggable="false" src="' + foto() + '"><div><div class="mse-who">' + esc(CFG.INSTRUCTOR) + '</div><p class="mse-p" style="margin:0;color:#F4F7FB">Lee con calma, razona cada opción y revisa mi retroalimentación antes de avanzar. Si quieres, antes de responder marca si estás seguro o tienes duda: así detectamos qué conceptos necesitas reforzar.</p></div></div>' +
       (CFG.BIBLIOGRAFIA ? '<div class="mse-biblio"><span>Bibliografía oficial</span>' + esc(CFG.BIBLIOGRAFIA) + '</div>' : '') +
       '<div style="margin-top:16px">' + stamp() + '</div>' +
       '<div class="mse-row" style="margin-top:22px"><button class="mse-btn" id="mse-start">Comenzar simulacro</button>' +
@@ -843,11 +1010,12 @@
       b.onclick = function(){ setModo(b.getAttribute('data-m')); Array.prototype.forEach.call($view.querySelectorAll('.mse-mode'), function(x){ x.className = 'mse-mode' + (x === b ? ' on' : ''); }); };
     });
     el('mse-start').onclick = function(){ start(ex.examId); };
-    if (el('mse-back')) el('mse-back').onclick = viewCatalog;
+    if (el('mse-back')) el('mse-back').onclick = function(){ cierraRecu(); viewCatalog(); };
+    cierraRecu(); recordarExamen(ex);
   }
 
   function start(examId, soloQids){
-    S.lastExam = examId;
+    S.lastExam = examId; cierraRecu();
     $view.innerHTML = '<div class="mse-spin"></div>';
     api({ action:'INICIAR', clave:CFG.CLAVE, examId:examId, soloQids:soloQids || null, email:S.user.email, nombre:S.user.nombre, dispositivo:navigator.userAgent }).then(function(r){
       if (!r.ok) return viewError(r.error);
@@ -1120,7 +1288,7 @@
     clearInterval(S.timerId); clearInterval(S.qTimer);
     $view.innerHTML = '<div class="mse-spin"></div>';
     api({ action:'TERMINAR', attemptId:S.attempt }).then(function(r){
-      S.attempt = null; hide(false);
+      S.attempt = null; hide(false); S.panelViejo = true;
       if (!r.ok) return viewError(r.error);
       var R = r.resultado, C = 2 * Math.PI * 78, off = C * (1 - R.pct / 100);
       var mm = Math.floor(R.duracionSeg/60), ss = R.duracionSeg % 60;
@@ -1330,10 +1498,19 @@
     EX.push({ examId:'demo-prox', materia:'Bioquímica', parcial:'Global', titulo:'Demo · Examen global A', numPreguntas:40, segPregunta:60, tiempoMin:60, estado:'proximo', abre: (function(){ var d = new Date(Date.now() + 4 * D); d.setHours(8,0,0,0); return d.getTime(); })() });
     var GRUPO = [38, 45, 52, 55, 60, 62, 66, 70, 71, 75, 78, 81, 85, 88, 92];   // calificaciones de ejemplo para la demo
     Object.keys(BANK).forEach(function(k){ BANK[k].forEach(function(q, i){ q.qid = k + '-' + i; }); });
+    function DEMO_PANEL(){
+      var e1 = BANK[EX[0].examId][0], e2 = BANK[EX[0].examId][1], tt = Date.now();
+      return { ok:true, resumen:{ intentos:5, examenes:2, disponibles:EX.length, promedio:68, mejor:85, respondidas:120, aciertoGlobal:66, pendientes:2, corregidas:7 },
+        serie:[52,61,58,74,85].map(function(v, i){ return { t:tt - (5 - i) * 864e5, pct:v, examId:EX[0].examId, titulo:EX[0].titulo }; }),
+        temas:[['Glucólisis',82,22],['Enzimas',58,18],['Lípidos',71,14],['Aminoácidos',45,11],['Vitaminas',90,10],['Ciclo de Krebs',64,9]].map(function(a){ return { tema:a[0], pct:a[1], n:a[2], ok:Math.round(a[1]*a[2]/100) }; }),
+        errores:[e1, e2].map(function(q){ return { examId:EX[0].examId, qid:q.qid, titulo:EX[0].titulo, tema:q.tema, veces:2, pregunta:q.pregunta, correcta:q.opciones[q.c], clave:String(q.retro || '').slice(0, 140) }; }),
+        repasar:(function(o){ o[EX[0].examId] = [e1.qid, e2.qid]; return o; })({}), actividad:[0,3,0,12,8,0,0,5,20,0,7,14,0,9] };
+    }
     function pub(){ var q = st.qs[st.i], p = st.perm[st.i]; return { pos:st.i+1, total:st.qs.length, tema:q.tema, pregunta:q.pregunta, opciones:p.map(function(k){ return q.opciones[k]; }) }; }
     function shuf(a){ for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
     return function(p){
       if (p.action === 'CATALOGO') return { ok:true, materia:CFG.MATERIA, examenes:EX.filter(function(e){ return e.materia === CFG.MATERIA; }) };
+      if (p.action === 'MI_PANEL') return DEMO_PANEL();
       if (p.action === 'INICIAR') {
         var ex = EX.filter(function(e){ return e.examId === p.examId; })[0] || EX[0];
         var qs = BANK[ex.examId].slice(), rep = p.soloQids && p.soloQids.length;
