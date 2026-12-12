@@ -20,7 +20,7 @@
   }
   function intentar(i){
     if (i >= FUENTES.length) return fallo();
-    fetch(FUENTES[i]).then(function(r){ if (!r.ok) throw 0; return r.text(); })
+    fetch(FUENTES[i], { cache: 'no-cache' }).then(function(r){ if (!r.ok) throw 0; return r.text(); })
       .then(function(html){ if (html.indexOf('mse-root') < 0) throw 0; montar(html); })
       .catch(function(){ intentar(i + 1); });
   }
