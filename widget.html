@@ -570,6 +570,13 @@
 #mse-root .mse-hero-por>span,#mse-root .mse-hero-por .mse-play3d{z-index:3}
 @keyframes mse-halo{0%,100%{box-shadow:0 0 0 0 rgba(200,168,75,.0),0 18px 50px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 10px rgba(200,168,75,.10),0 18px 50px rgba(0,0,0,.35)}}
 @media (prefers-reduced-motion:reduce){#mse-root .mse-hero-por{animation:none}}
+#mse-root .mse-recs{margin:18px 0 0;padding:0;list-style:none;counter-reset:r;text-align:left}
+#mse-root .mse-recs li{counter-increment:r;position:relative;padding:12px 14px 12px 52px;margin-bottom:8px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);font-size:14.5px;line-height:1.5;color:#e8eef7}
+#mse-root .mse-recs li:before{content:counter(r);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(200,168,75,.18);color:#C8A84B;font:800 13px 'Plus Jakarta Sans',sans-serif}
+#mse-root .mse-recs b{color:#fff}
+#mse-root .mse-vlink{margin-top:14px}
+#mse-root .mse-biblio2{margin-top:22px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);font-size:11.5px;color:rgba(244,247,251,.45)}
+#mse-root .mse-foot .mse-made{display:block;margin-top:6px;font-size:11px;letter-spacing:.08em;color:rgba(255,255,255,.35)}
 #mse-root .mse-confeti{position:fixed;inset:0;z-index:2147483100;pointer-events:none}
 @media (max-width:960px){#mse-root .mse-tools{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}#mse-root .mse-rail .mse-railbtns,#mse-root .mse-rail .mse-tools,#mse-root .mse-rail .mse-salidas{grid-column:1 / -1}#mse-root .mse-rail .mse-railbtns button{min-width:0}}
 @media (max-width:640px){#mse-root .mse-tools{grid-template-columns:1fr 1fr}#mse-root .mse-np-fab{right:14px;bottom:14px}#mse-root .mse-np{right:14px;bottom:76px}}
@@ -589,7 +596,7 @@
       <div class="mse-row"><span class="mse-demo" id="mse-demo" style="display:none">MODO DEMO</span><span class="mse-user mse-glass" id="mse-user"></span></div>
     </div>
     <div id="mse-view"><div class="mse-spin"></div></div>
-    <div class="mse-foot">MEDSTUDENTS · WE ENRICH YOUR POTENTIAL<div class="mse-ext" id="mse-ext"></div></div>
+    <div class="mse-foot">MEDSTUDENTS · WE ENRICH YOUR POTENTIAL<span class="mse-made">App realizada por MEDSTUDENTS 2027</span><div class="mse-ext" id="mse-ext"></div></div>
   </div>
   <div class="mse-shield"><div><div class="mse-kicker">Contenido protegido</div><h2 class="mse-h1" style="margin-top:8px">El examen está en pausa</h2><p class="mse-p">Saliste de la ventana del examen. Tu tiempo por pregunta sigue contando y cada salida queda registrada en tu intento.</p><div class="mse-away" id="mse-away"></div><button class="mse-btn" id="mse-volver" type="button">Regresar al examen</button></div></div>
   <button class="mse-np-fab" id="mse-np-fab" type="button" title="Mis apuntes" aria-label="Abrir mis apuntes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
@@ -956,11 +963,15 @@
     return '<div class="mse-box"><div class="mse-boxh"><div><h4>Revisión del examen con el profesor</h4><small>Velo después de tu simulacro para entender cada pregunta.</small></div>' +
       '<span class="mse-row"><span class="mse-ok-tag">Disponible</span><button class="mse-btn mse-btn-ghost mse-btn-sm" type="button" data-vid="' + esc(src) + '">' + (abierto ? 'Ver video' : 'Ver video') + '</button></span></div><div class="mse-vidslot"></div></div>';
   }
+  function videoLink(ex){
+    var src = ex && vidSrc(ex.videoRevision); if (!src) return '';
+    return '<div class="mse-vlink"><button type="button" class="mse-link" data-vid="' + esc(src) + '" data-lbl="Ver el repaso en video antes de empezar (opcional)">Ver el repaso en video antes de empezar (opcional)</button><div class="mse-vidslot"></div></div>';
+  }
   function bindVideo(scope){
     Array.prototype.forEach.call((scope || $view).querySelectorAll('[data-vid]'), function(b){
       b.onclick = function(){
-        var slot = b.closest('.mse-box').querySelector('.mse-vidslot');
-        if (slot.innerHTML) { slot.innerHTML = ''; b.textContent = 'Ver video'; return; }
+        var slot = (b.closest('.mse-box') || b.closest('.mse-vlink')).querySelector('.mse-vidslot'), lbl = b.getAttribute('data-lbl') || 'Ver video';
+        if (slot.innerHTML) { slot.innerHTML = ''; b.textContent = lbl; return; }
         var u = b.getAttribute('data-vid'); u += (u.indexOf('?') < 0 ? '?' : '&') + 'autoplay=true&responsive=true';
         slot.innerHTML = '<div class="mse-vid"><iframe src="' + esc(u) + '" loading="lazy" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe></div>';
         b.textContent = 'Ocultar video';
@@ -971,8 +982,7 @@
   /* --- Antes de iniciar: checklist, progreso del curso y recomendaciones --- */
   var PRE = [
     ['Tengo buena conexión a internet', 'Mantendré una conexión estable durante el intento.'],
-    ['Lo haré de forma individual y honesta', 'Respeto la integridad académica del curso.'],
-    ['MedStudents y el Dr. Abdi son los mejores', 'Sí, esto cuenta como energía positiva.']
+    ['Lo haré de forma individual y honesta', 'Respeto la integridad académica del curso.']
   ];
   var PASOS = ['Vi la clase del Dr. Abdi', 'Leí el libro y estudié mis notas', 'Respondí el examen de cada tema'];
   function preOk(){ try { return sessionStorage.getItem('mse_pre_ok') === '1'; } catch(e){ return false; } }
@@ -980,22 +990,29 @@
     return '<label class="mse-chk ' + (cls || '') + (on ? ' on' : '') + '" data-k="' + k + '"><input type="checkbox"' + (on ? ' checked' : '') + '><i>' + (on ? '&#10003;' : '') + '</i><span><b>' + esc(txt) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</span></label>';
   }
   function preHTML(ex){
-    var ok = preOk(), pasos = (LS.get('mse_pasos_' + ex.examId, '') || '').split(',');
-    var h = '';
+    var pasos = (LS.get('mse_pasos_' + ex.examId, '') || '').split(','), h = '';
+    h += '<div class="mse-box"><h4>Progreso de tu estudio</h4><small>Se guarda en este dispositivo.</small><div class="mse-steps">';
+    PASOS.forEach(function(p, i){ h += chkHTML(String.fromCharCode(65 + i) + ') ' + p, '', pasos.indexOf(String(i)) >= 0, 'mse-step', 's' + i); });
+    return h + '</div></div>';
+  }
+  var RECS = [
+    ['Respeta el tiempo de cada pregunta.', 'El examen real tiene tiempo límite y este simulacro te prepara para eso.'],
+    ['No contestes al azar.', 'Si no sabes la respuesta, márcala como «Tengo duda», lee la retroalimentación y busca el tema en tu libro.'],
+    ['Lee la retroalimentación de cada pregunta.', 'También la de las que aciertes: ahí está el concepto clave que te van a preguntar.'],
+    ['Concéntrate y no salgas de la ventana.', 'Activa Full Focus o pantalla completa. Cada salida queda registrada en tu intento.'],
+    ['Toma notas.', 'Usa Mis apuntes para anotar lo que quieras repasar; al terminar puedes descargarlos.'],
+    ['Al final, repasa tus errores.', 'Usa el botón «Repasar mis errores» y, si está disponible, mira el video de revisión del profesor.'],
+    ['Los simulacros son personales.', 'No los compartas con personas que no forman parte del curso.']
+  ];
+  function recsHTML(){
+    var ok = preOk(), h = '<ol class="mse-recs">';
+    RECS.forEach(function(r){ h += '<li><b>' + esc(r[0]) + '</b> ' + esc(r[1]) + '</li>'; });
+    h += '</ol>';
     if (!ok) {
-      h += '<div class="mse-pre" id="mse-pre"><h4>Antes de iniciar</h4><small>Marca las 3 casillas para desbloquear el simulacro.</small>';
+      h += '<div class="mse-pre" id="mse-pre"><h4>Antes de iniciar</h4><small>Marca las casillas para desbloquear el simulacro.</small>';
       PRE.forEach(function(p, i){ h += chkHTML(p[0], p[1], false, 'pre', 'p' + i); });
       h += '</div>';
     }
-    h += '<div class="mse-box"><h4>Progreso de tu estudio</h4><small>Se guarda en este dispositivo.</small><div class="mse-steps">';
-    PASOS.forEach(function(p, i){ h += chkHTML(String.fromCharCode(65 + i) + ') ' + p, '', pasos.indexOf(String(i)) >= 0, 'mse-step', 's' + i); });
-    h += '</div></div>';
-    h += '<div class="mse-box"><div class="mse-boxh"><h4>Recomendaciones para el simulacro</h4><button class="mse-btn mse-btn-ghost mse-btn-sm" type="button" id="mse-recs-b">Ver</button></div><ul id="mse-recs" style="display:none">' +
-      '<li>Respeta el tiempo de cada pregunta: el examen real tiene tiempo límite y te estás preparando para eso.</li>' +
-      '<li>Si no sabes la respuesta, no la contestes al azar. Márcala como duda, lee mi retroalimentación y búscala en tu libro.</li>' +
-      '<li>Activa Full Focus o pantalla completa y no salgas de la ventana: cada salida queda registrada.</li>' +
-      '<li>Usa Mis apuntes para anotar lo que quieras repasar después.</li>' +
-      '<li><b>No compartas los simulacros</b> con personas que no sean parte del curso.</li></ul></div>';
     return h;
   }
   function bindPre(ex){
@@ -1016,7 +1033,6 @@
         } else sync();
       };
     });
-    el('mse-recs-b').onclick = function(){ var u = el('mse-recs'), o = u.style.display === 'none'; u.style.display = o ? '' : 'none'; this.textContent = o ? 'Ocultar' : 'Ver'; };
     if ($view.querySelectorAll('.mse-chk.pre').length && btn) btn.disabled = true;
   }
 
@@ -1295,35 +1311,54 @@
     recordatorio(mios, 'En este examen tienes ' + n + ' pregunta' + (n > 1 ? 's' : '') + ' por corregir', { t:'Repasar solo esas', fn:function(){ start(ex.examId, P.repasar[ex.examId]); } });
   }
 
+  function resumenDesc(d){
+    d = String(d || '').replace(/\s+/g, ' ').trim(); if (!d) return '';
+    var m = d.match(/^.{20,220}?[.!?](\s|$)/); var r = m ? m[0].trim() : d.slice(0, 200).replace(/\s\S*$/, '') + '…';
+    return r;
+  }
   function viewIntro(ex){
     var modos = '';
     Object.keys(MODOS).forEach(function(k){
       modos += '<button class="mse-mode' + (S.modoResp === k ? ' on' : '') + '" data-m="' + k + '"><b>' + MODOS[k].t + '</b><span>' + MODOS[k].d + '</span></button>';
     });
+    var res = resumenDesc(ex.descripcion);
     $view.innerHTML =
-      '<div class="mse-glass mse-card" style="max-width:680px;margin:0 auto">' +
+      '<div class="mse-glass mse-card mse-intro" style="max-width:680px;margin:0 auto">' +
       '<span class="mse-tag">' + esc(ex.parcial || ex.materia || 'Simulacro') + '</span>' +
       '<h1 class="mse-h1" style="margin-top:12px">' + esc(ex.titulo || 'Simulacro') + '</h1>' +
-      (ex.descripcion ? '<p class="mse-p">' + esc(ex.descripcion) + '</p>' : '') +
       '<div class="mse-row" style="margin-top:14px">' + (ex.numPreguntas ? '<span class="mse-pill">' + ex.numPreguntas + ' preguntas</span>' : '') +
         (ex.segPregunta ? '<span class="mse-pill">' + ex.segPregunta + ' s por pregunta</span>' : '') +
         (ex.tiempoMin ? '<span class="mse-pill">' + ex.tiempoMin + ' min en total</span>' : '') +
         (ex.cierra && cierraEn(ex.cierra) ? '<span class="mse-pill mse-pill-red">' + cierraEn(ex.cierra) + '</span>' : '') + '</div>' +
       (ex.mio ? '<div class="mse-best">Tu mejor resultado: <b>' + ex.mio.mejor + '%</b> en ' + ex.mio.intentos + ' intento(s). Vamos por más.</div>' : '') +
+      '<div class="mse-say mse-doc mse-doc-lg"><img alt="" draggable="false" src="' + foto() + '"><div><div class="mse-who">' + esc(CFG.INSTRUCTOR) + '</div><p class="mse-p" style="margin:0;color:#F4F7FB">' +
+        (res ? esc(res) + ' ' : '') + 'Lee con calma, razona cada opción y revisa mi retroalimentación antes de avanzar. Tú puedes.</p></div></div>' +
       '<div class="mse-kicker" style="margin:22px 0 10px">¿Cómo quieres responder?</div><div class="mse-modes">' + modos + '</div>' +
-      '<div class="mse-say mse-doc mse-doc-lg"><img alt="" draggable="false" src="' + foto() + '"><div><div class="mse-who">' + esc(CFG.INSTRUCTOR) + '</div><p class="mse-p" style="margin:0;color:#F4F7FB">Lee con calma, razona cada opción y revisa mi retroalimentación antes de avanzar. Si quieres, antes de responder marca si estás seguro o tienes duda: así detectamos qué conceptos necesitas reforzar.</p></div></div>' +
-      (CFG.BIBLIOGRAFIA ? '<div class="mse-biblio"><span>Bibliografía oficial</span>' + esc(CFG.BIBLIOGRAFIA) + '</div>' : '') +
-      videoHTML(ex) + preHTML(ex) +
-      '<div style="margin-top:16px">' + stamp() + '</div>' +
-      '<div class="mse-row" style="margin-top:22px"><button class="mse-btn" id="mse-start">Comenzar simulacro</button>' +
-      (CFG.EXAM_ID ? '' : '<button class="mse-btn mse-btn-ghost" id="mse-back">Volver</button>') + '</div></div>';
+      preHTML(ex) + videoLink(ex) +
+      '<div class="mse-row" style="margin-top:22px"><button class="mse-btn" id="mse-go">Continuar</button>' +
+      (CFG.EXAM_ID ? '' : '<button class="mse-btn mse-btn-ghost" id="mse-back">Volver</button>') + '</div>' +
+      (CFG.BIBLIOGRAFIA ? '<div class="mse-biblio2">Bibliografía oficial: ' + esc(CFG.BIBLIOGRAFIA) + '</div>' : '') + '</div>';
     Array.prototype.forEach.call($view.querySelectorAll('.mse-mode'), function(b){
       b.onclick = function(){ setModo(b.getAttribute('data-m')); Array.prototype.forEach.call($view.querySelectorAll('.mse-mode'), function(x){ x.className = 'mse-mode' + (x === b ? ' on' : ''); }); };
     });
-    el('mse-start').onclick = function(){ if (this.disabled) return; start(ex.examId); };
     bindPre(ex); bindVideo();
+    el('mse-go').onclick = function(){ cierraRecu(); viewRecs(ex); };
     if (el('mse-back')) el('mse-back').onclick = function(){ cierraRecu(); viewCatalog(); };
     cierraRecu(); recordarExamen(ex);
+  }
+  function viewRecs(ex){
+    $view.innerHTML =
+      '<div class="mse-glass mse-card mse-intro" style="max-width:680px;margin:0 auto">' +
+      '<span class="mse-tag">' + esc(ex.titulo || 'Simulacro') + '</span>' +
+      '<h1 class="mse-h1" style="margin-top:12px">Recomendaciones para tu simulacro</h1>' +
+      '<p class="mse-p" style="margin-top:6px">Léelas antes de empezar: así le sacas el máximo provecho a este intento.</p>' +
+      recsHTML() +
+      '<div style="margin-top:16px">' + stamp() + '</div>' +
+      '<div class="mse-row" style="margin-top:22px"><button class="mse-btn" id="mse-start">Comenzar simulacro</button><button class="mse-btn mse-btn-ghost" id="mse-atras">Atrás</button></div></div>';
+    el('mse-start').onclick = function(){ if (this.disabled) return; start(ex.examId); };
+    el('mse-atras').onclick = function(){ viewIntro(ex); };
+    bindPre(ex);
+    if (root.scrollIntoView) { var r0 = root.getBoundingClientRect(); if (r0.top < -40) root.scrollIntoView({ behavior:'smooth', block:'start' }); }
   }
 
   function start(examId, soloQids){
