@@ -1,0 +1,29 @@
+<!-- MEDSTUDENTS · SIMULACROS · Bioquímica
+     Pega SOLO este bloque en Odoo. El reproductor se carga rápido desde jsDelivr (GitHub);
+     si falla, se carga desde el servidor de Apps Script. Las mejoras futuras aparecen sin volver a pegar nada. -->
+<div id="mse-cargador" style="min-height:320px;display:flex;align-items:center;justify-content:center;border-radius:28px;background:linear-gradient(160deg,#042D5A,#021a36);color:#C8A84B;font:600 14px sans-serif;letter-spacing:.08em">CARGANDO SIMULACROS…</div>
+<script>
+(function(){
+  var FUENTES = [
+    'https://cdn.jsdelivr.net/gh/abdiasisraelmtz20/medstudents-simulacros-widget@main/widget.html',
+    'https://script.google.com/macros/s/AKfycbwCxjolX5JsuiPXZgB9kFt4I8TKhSR3yIVrV5M7YnyPojOyV1MbTfzf-ZPngNvrlo19/exec?view=widget'
+  ];
+  var box = document.getElementById('mse-cargador');
+  function fallo(){ box.textContent = 'No se pudo cargar el simulador. Recarga la página.'; }
+  function montar(html){
+    var tmp = document.createElement('div'); tmp.innerHTML = html;
+    var scripts = Array.prototype.slice.call(tmp.querySelectorAll('script'));
+    scripts.forEach(function(s){ s.parentNode.removeChild(s); });
+    box.removeAttribute('style'); box.innerHTML = '';
+    while (tmp.firstChild) box.appendChild(tmp.firstChild);
+    scripts.forEach(function(s){ var n = document.createElement('script'); n.textContent = s.textContent; box.appendChild(n); });
+  }
+  function intentar(i){
+    if (i >= FUENTES.length) return fallo();
+    fetch(FUENTES[i]).then(function(r){ if (!r.ok) throw 0; return r.text(); })
+      .then(function(html){ if (html.indexOf('mse-root') < 0) throw 0; montar(html); })
+      .catch(function(){ intentar(i + 1); });
+  }
+  intentar(0);
+})();
+</script>
