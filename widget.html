@@ -499,6 +499,70 @@
 #mse-root .mse-marca button.on.m-seguro{background:rgba(34,181,115,.25);border-color:#22B573;color:#fff}
 #mse-root .mse-marca button.on.m-duda{background:rgba(200,168,75,.25);border-color:#C8A84B;color:#fff}
 #mse-root .mse-marca button.on.m-adivina{background:rgba(239,65,80,.22);border-color:#EF4150;color:#fff}
+/* ===== v12: herramientas de examen (enfoque, pantalla completa, sonido, apuntes, preflight, video, confeti) ===== */
+#mse-root.mse-focus{position:fixed !important;inset:0;z-index:2147482000;border-radius:0;overflow-y:auto;min-height:0;max-height:100vh}
+#mse-root:fullscreen{overflow-y:auto;border-radius:0}
+#mse-root .mse-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#mse-root .mse-tools button{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#e8eef7;font:600 12.5px 'Plus Jakarta Sans',sans-serif;cursor:pointer;text-align:left;transition:background .2s,border-color .2s}
+#mse-root .mse-tools button:hover{background:rgba(255,255,255,.13);border-color:rgba(200,168,75,.6)}
+#mse-root .mse-tools button.on{background:rgba(200,168,75,.18);border-color:rgba(200,168,75,.7);color:#fff}
+#mse-root .mse-tools svg{flex:none}
+#mse-root .mse-tools .dot{width:8px;height:8px;border-radius:50%;background:#22B573;flex:none;box-shadow:0 0 0 3px rgba(34,181,115,.2)}
+#mse-root .mse-tools button.off .dot{background:#7a8796;box-shadow:none}
+#mse-root .mse-salidas{margin-top:10px;font-size:12px;color:#ffb3ba;display:none}
+#mse-root .mse-salidas.show{display:block}
+#mse-root .mse-timer.warn{background:rgba(249,115,22,.28);color:#ffd2b0}
+#mse-root .mse-timer.danger{background:rgba(239,65,80,.4);color:#fff;animation:mse-pulse 1s infinite}
+@keyframes mse-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#mse-root .mse-toast.warn{background:rgba(120,60,10,.95);border-color:rgba(249,115,22,.7)}
+#mse-root .mse-toast.danger{background:rgba(150,20,35,.95);border-color:rgba(239,65,80,.9)}
+#mse-root .mse-toast.okt{background:rgba(10,80,50,.95);border-color:rgba(34,181,115,.8)}
+#mse-root.mse-focus .mse-toast,#mse-root:fullscreen .mse-toast{position:fixed}
+#mse-root.mse-focus .mse-shield,#mse-root:fullscreen .mse-shield{position:fixed}
+#mse-root .mse-shield .mse-away{margin-top:14px;font:700 13px 'Plus Jakarta Sans',sans-serif;color:#ffb3ba}
+#mse-root .mse-shield .mse-btn{margin-top:18px}
+#mse-root .mse-np-fab{position:fixed;right:22px;bottom:22px;z-index:2147482500;width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.25);cursor:pointer;display:none;place-items:center;
+  background:linear-gradient(135deg,#0a3a70,#042D5A);box-shadow:0 12px 30px rgba(0,0,0,.45);color:#fff}
+#mse-root.mse-live .mse-np-fab{display:grid}
+#mse-root .mse-np-fab.has:after{content:'';position:absolute;top:6px;right:6px;width:11px;height:11px;border-radius:50%;background:#EF4150;border:2px solid #042D5A}
+#mse-root .mse-np{position:fixed;right:22px;bottom:86px;z-index:2147482500;width:min(340px,calc(100vw - 32px));border-radius:20px;padding:14px;display:none;
+  background:rgba(4,30,60,.96);border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,0,0,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#mse-root .mse-np.open{display:block;animation:mse-in .2s}
+#mse-root .mse-np-h{display:flex;align-items:center;justify-content:space-between;font:800 14px 'Plus Jakarta Sans',sans-serif;margin-bottom:10px}
+#mse-root .mse-np-h button{background:none;border:0;color:#cfd8e3;font-size:18px;cursor:pointer;line-height:1}
+#mse-root .mse-np textarea{width:100%;height:190px;resize:vertical;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#F4F7FB;padding:10px 12px;font:500 14px/1.45 'Plus Jakarta Sans',sans-serif;outline:none;-webkit-user-select:text;user-select:text}
+#mse-root .mse-np textarea:focus{border-color:#C8A84B}
+#mse-root .mse-np-f{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:rgba(244,247,251,.6)}
+#mse-root .mse-np-f button{background:none;border:0;color:#ff9aa4;font:700 12px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+#mse-root .mse-pre{margin-top:20px;padding:16px;border-radius:18px;border:1.5px dashed rgba(200,168,75,.5);background:rgba(200,168,75,.06)}
+#mse-root .mse-pre h4,#mse-root .mse-box h4{margin:0 0 4px;font:800 15px 'Plus Jakarta Sans',sans-serif}
+#mse-root .mse-pre small,#mse-root .mse-box small{color:var(--mut);font-size:12.5px}
+#mse-root .mse-chk{display:flex;gap:12px;align-items:flex-start;margin-top:10px;padding:11px 13px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);cursor:pointer;transition:border-color .2s,background .2s}
+#mse-root .mse-chk.on{border-color:rgba(34,181,115,.7);background:rgba(34,181,115,.12)}
+#mse-root .mse-chk input{position:absolute;opacity:0;pointer-events:none}
+#mse-root .mse-chk i{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid rgba(255,255,255,.4);display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff;margin-top:1px}
+#mse-root .mse-chk.on i{background:#22B573;border-color:#22B573}
+#mse-root .mse-chk b{display:block;font-size:14px}
+#mse-root .mse-chk span span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+#mse-root .mse-box{margin-top:14px;padding:14px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)}
+#mse-root .mse-boxh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mse-root .mse-box ul{margin:10px 0 0;padding-left:18px;font-size:14px;line-height:1.55;color:#e8eef7}
+#mse-root .mse-box li{margin-bottom:6px}
+#mse-root .mse-steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#mse-root .mse-step{flex:1;min-width:170px;margin-top:0}
+#mse-root .mse-vid{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;margin-top:12px;border:1px solid rgba(255,255,255,.15);background:#000}
+#mse-root .mse-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#mse-root .mse-ok-tag{font:700 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7ee2b0;background:rgba(34,181,115,.15);padding:4px 10px;border-radius:999px}
+#mse-root .mse-ext{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+#mse-root .mse-ext a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#e8eef7;text-decoration:none;font:600 12.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:0}
+#mse-root .mse-ext a:hover{border-color:rgba(200,168,75,.7)}
+#mse-root.mse-live .mse-ext{display:none}
+#mse-root .mse-warnres{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(239,65,80,.12);border:1px solid rgba(239,65,80,.4);font-size:13.5px;color:#ffd0d5}
+#mse-root .mse-tbar2{height:10px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:6px}
+#mse-root .mse-tbar2 i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#C8A84B,#EF4150);transition:width 1.2s ease}
+#mse-root .mse-confeti{position:fixed;inset:0;z-index:2147483100;pointer-events:none}
+@media (max-width:960px){#mse-root .mse-tools{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}#mse-root .mse-rail .mse-railbtns,#mse-root .mse-rail .mse-tools,#mse-root .mse-rail .mse-salidas{grid-column:1 / -1}#mse-root .mse-rail .mse-railbtns button{min-width:0}}
+@media (max-width:640px){#mse-root .mse-tools{grid-template-columns:1fr 1fr}#mse-root .mse-np-fab{right:14px;bottom:14px}#mse-root .mse-np{right:14px;bottom:76px}}
 @media print{#mse-root *{visibility:hidden !important}#mse-root:after{content:'Contenido protegido · MedStudents';visibility:visible}}
 </style>
 
@@ -515,9 +579,11 @@
       <div class="mse-row"><span class="mse-demo" id="mse-demo" style="display:none">MODO DEMO</span><span class="mse-user mse-glass" id="mse-user"></span></div>
     </div>
     <div id="mse-view"><div class="mse-spin"></div></div>
-    <div class="mse-foot">MEDSTUDENTS · WE ENRICH YOUR POTENTIAL</div>
+    <div class="mse-foot">MEDSTUDENTS · WE ENRICH YOUR POTENTIAL<div class="mse-ext" id="mse-ext"></div></div>
   </div>
-  <div class="mse-shield"><div><div class="mse-kicker">Contenido protegido</div><h2 class="mse-h1" style="margin-top:8px">El examen está en pausa</h2><p class="mse-p">Regresa a esta ventana para continuar. Tu tiempo por pregunta sigue contando.</p></div></div>
+  <div class="mse-shield"><div><div class="mse-kicker">Contenido protegido</div><h2 class="mse-h1" style="margin-top:8px">El examen está en pausa</h2><p class="mse-p">Saliste de la ventana del examen. Tu tiempo por pregunta sigue contando y cada salida queda registrada en tu intento.</p><div class="mse-away" id="mse-away"></div><button class="mse-btn" id="mse-volver" type="button">Regresar al examen</button></div></div>
+  <button class="mse-np-fab" id="mse-np-fab" type="button" title="Mis apuntes" aria-label="Abrir mis apuntes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+  <div class="mse-np" id="mse-np" role="complementary" aria-label="Mis apuntes"><div class="mse-np-h"><span>Mis apuntes</span><button type="button" id="mse-np-x" aria-label="Minimizar">&#8722;</button></div><textarea id="mse-np-t" maxlength="2000" placeholder="Escribe aquí fórmulas, dudas o conceptos clave para buscarlos después en tu libro."></textarea><div class="mse-np-f"><span><b id="mse-np-n">0</b>/2000 · se guardan en este dispositivo</span><button type="button" id="mse-np-c">Limpiar</button></div></div>
   <div class="mse-toast" id="mse-toast"></div>
 </div>
 
@@ -563,7 +629,7 @@
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function el(id){ return document.getElementById(id); }
-  function toast(msg){ var t = el('mse-toast'); t.textContent = msg; t.className = 'mse-toast show'; clearTimeout(toast._t); toast._t = setTimeout(function(){ t.className = 'mse-toast'; }, 2600); }
+  function toast(msg, tipo, dur){ var t = el('mse-toast'); t.textContent = msg; t.className = 'mse-toast show' + (tipo ? ' ' + tipo : ''); clearTimeout(toast._t); toast._t = setTimeout(function(){ t.className = 'mse-toast'; }, dur || 2600); }
   var LET = 'ABCDEFGH';
   function foto(){ return S.foto || IMG.ABDI; }
   function pick1(a){ return a[Math.floor(Math.random() * a.length)]; }
@@ -707,8 +773,8 @@
   document.addEventListener('mouseover', function(e){ if (dentro(e.target) && document.hasFocus()) hide(false); });
   function hide(on, sinContar){
     if (!S.attempt) return;
-    if (on) { if (root.className.indexOf('mse-hidden') < 0) { root.className += ' mse-hidden'; if (!sinContar) S.focusLost++; } }
-    else root.className = root.className.replace(/\s*mse-hidden/g, '');
+    if (on) { if (!sinContar && S.graciaHasta && Date.now() < S.graciaHasta) return; if (root.className.indexOf('mse-hidden') < 0) { root.className += ' mse-hidden'; if (!sinContar) { S.focusLost++; S.salidas = (S.salidas || 0) + 1; S.salidaPend = true; if (typeof pintaSalidas === 'function') pintaSalidas(); } } }
+    else { root.className = root.className.replace(/\s*mse-hidden/g, ''); if (S.salidaPend) { S.salidaPend = false; toast('Saliste de la ventana del examen (' + S.salidas + (S.salidas === 1 ? ' vez' : ' veces') + '). Cada salida queda registrada en tu intento.', 'danger', 4500); if (typeof vibra === 'function') vibra(120); } }
   }
   document.addEventListener('keyup', function(e){
     if ((e.key || '').toLowerCase() === 'printscreen' && S.attempt) {
@@ -720,6 +786,228 @@
   window.addEventListener('blur', function(){ hide(true); });
   window.addEventListener('focus', function(){ hide(false); });
   root.addEventListener('click', function(){ hide(false); });
+
+
+  /* ================= v12: HERRAMIENTAS DE EXAMEN ================= */
+  var CONTACTO = { wa:'https://wa.me/message/GD77B6F4B222L1', ig1:'https://www.instagram.com/medstudentsmx', ig2:'https://www.instagram.com/dr.abdimtz' };
+  var ICO = {
+    wa:'<svg width="15" height="15" viewBox="0 0 24 24" fill="#7ee2b0"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>',
+    ig:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff9aa4" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#ff9aa4"/></svg>'
+  };
+  function contactoHTML(soloProfe){
+    return '<a href="' + CONTACTO.wa + '" target="_blank" rel="noopener">' + ICO.wa + 'Contactar al profesor</a>' + (soloProfe ? '' :
+      '<a href="' + CONTACTO.ig1 + '" target="_blank" rel="noopener">' + ICO.ig + '@medstudentsmx</a><a href="' + CONTACTO.ig2 + '" target="_blank" rel="noopener">' + ICO.ig + '@dr.abdimtz</a>');
+  }
+  if (el('mse-ext')) el('mse-ext').innerHTML = contactoHTML(false);
+  // Abrir un enlace propio (WhatsApp / Instagram) no cuenta como salida durante 3 s.
+  root.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a[target="_blank"]'); if (a) S.graciaHasta = Date.now() + 3000; }, true);
+
+  /* --- Sonido (alertas) --- */
+  var LS = { get:function(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : v; } catch(e){ return d; } }, set:function(k, v){ try { localStorage.setItem(k, v); } catch(e){} } };
+  S.sonido = LS.get('mse_sonido', '1') === '1';
+  var actx = null;
+  function ctxA(){ if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} } return actx; }
+  function tono(f, d, tipo, vol){
+    if (!S.sonido) return;
+    try { var c = ctxA(); if (!c) return; if (c.state === 'suspended') c.resume();
+      var o = c.createOscillator(), g = c.createGain(); o.connect(g); g.connect(c.destination);
+      o.type = tipo || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(vol || .22, c.currentTime); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + d);
+      o.start(c.currentTime); o.stop(c.currentTime + d); } catch(e){}
+  }
+  var SND = {
+    inicio:  function(){ tono(523,.12); setTimeout(function(){ tono(659,.12); }, 130); setTimeout(function(){ tono(784,.25,'sine',.26); }, 260); },
+    bien:    function(){ tono(880,.14,'sine',.18); setTimeout(function(){ tono(1175,.2,'sine',.16); }, 120); },
+    mal:     function(){ tono(330,.22,'triangle',.18); setTimeout(function(){ tono(262,.28,'triangle',.16); }, 160); },
+    aviso:   function(){ tono(880,.18,'sine',.24); setTimeout(function(){ tono(1100,.22,'sine',.2); }, 200); },
+    urgente: function(){ [0,180,360].forEach(function(d){ setTimeout(function(){ tono(660,.22,'square',.14); }, d); }); },
+    alarma:  function(){ [0,250,500,750].forEach(function(d){ setTimeout(function(){ tono(440,.28,'sawtooth',.16); }, d); }); },
+    tic:     function(){ tono(1320,.07,'sine',.12); },
+    fin:     function(){ [523,659,784,1047].forEach(function(f, i){ setTimeout(function(){ tono(f,.22,'sine',.24); }, i * 140); }); setTimeout(function(){ tono(1319,.4,'sine',.26); }, 600); }
+  };
+  function vibra(p){ try { if (S.sonido && navigator.vibrate) navigator.vibrate(p); } catch(e){} }
+  function sonidoRes(ok){ if (S.sonado) return; S.sonado = true; ok ? SND.bien() : SND.mal(); if (!ok) vibra(60); }
+  document.addEventListener('pointerdown', function(){ ctxA(); }, { once:true });
+
+  /* --- Modo examen: enlaces externos ocultos, bloc de notas visible --- */
+  function modoExamen(on){
+    root.className = root.className.replace(/\s*mse-live/g, '') + (on ? ' mse-live' : '');
+    if (!on) { cierraNotas(); salirEnfoque(); }
+  }
+
+  /* --- Full Focus y pantalla completa --- */
+  function enfoque(on){
+    S.enfoque = on;
+    root.className = root.className.replace(/\s*mse-focus/g, '') + (on ? ' mse-focus' : '');
+    if (on) root.scrollTop = 0; else if (root.scrollIntoView) root.scrollIntoView({ block:'start' });
+    pintaTools();
+  }
+  function salirEnfoque(){ if (S.enfoque) enfoque(false); if (document.fullscreenElement) { try { document.exitFullscreen(); } catch(e){} } }
+  function pantallaCompleta(){
+    try {
+      if (!document.fullscreenElement) { (root.requestFullscreen || root.webkitRequestFullscreen).call(root); }
+      else document.exitFullscreen();
+    } catch(e){ toast('Tu navegador no permite pantalla completa aquí. Usa Full Focus.'); }
+  }
+  document.addEventListener('fullscreenchange', function(){ S.graciaHasta = Date.now() + 1500; pintaTools(); });
+
+  /* --- Bloc de notas "Mis apuntes" (por examen y alumno, en este dispositivo) --- */
+  function notasKey(){ return 'mse_notas_' + (S.lastExam || 'x') + '_' + ((S.user && S.user.email) || ''); }
+  function cargaNotas(){ var t = el('mse-np-t'); if (!t) return; t.value = LS.get(notasKey(), ''); pintaNotas(); }
+  function pintaNotas(){ var t = el('mse-np-t'); el('mse-np-n').textContent = t.value.length; el('mse-np-fab').className = 'mse-np-fab' + (t.value.trim() ? ' has' : ''); }
+  function cierraNotas(){ var p = el('mse-np'); if (p) p.className = 'mse-np'; S.notasAbiertas = false; pintaTools(); }
+  function toggleNotas(){ S.notasAbiertas = !S.notasAbiertas; el('mse-np').className = 'mse-np' + (S.notasAbiertas ? ' open' : ''); if (S.notasAbiertas) setTimeout(function(){ el('mse-np-t').focus(); }, 50); pintaTools(); }
+  (function(){
+    var t = el('mse-np-t'); if (!t) return;
+    el('mse-np-fab').onclick = toggleNotas; el('mse-np-x').onclick = cierraNotas;
+    t.addEventListener('input', function(){ LS.set(notasKey(), t.value); pintaNotas(); });
+    // El bloc sí permite escribir y copiar sus propias notas
+    ['copy','cut','paste','selectstart','keydown','contextmenu'].forEach(function(ev){ t.addEventListener(ev, function(e){ e.stopPropagation(); }); });
+    el('mse-np-c').onclick = function(){ if (!t.value.trim()) return; preguntar('¿Limpiar tus apuntes?', 'Se borrarán las notas de este simulacro en este dispositivo.', 'Limpiar', function(){ t.value = ''; LS.set(notasKey(), ''); pintaNotas(); }); };
+    el('mse-volver').onclick = function(e){ e.stopPropagation(); hide(false); };
+  })();
+
+  /* --- Botones de herramientas en el panel lateral del examen --- */
+  function toolsHTML(){
+    return '<div class="mse-tools" id="mse-tools">' +
+      '<button type="button" data-t="foco"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8A84B" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="#C8A84B"/></svg><span>Full Focus</span></button>' +
+      '<button type="button" data-t="full"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8A84B" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Pantalla completa</span></button>' +
+      '<button type="button" data-t="son"><span class="dot"></span><span>Alertas ON</span></button>' +
+      '<button type="button" data-t="notas"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8A84B" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Mis apuntes</span></button>' +
+      '</div><div class="mse-salidas" id="mse-salidas"></div>';
+  }
+  function pintaTools(){
+    var w = el('mse-tools'); if (!w) return;
+    Array.prototype.forEach.call(w.querySelectorAll('button'), function(b){
+      var t = b.getAttribute('data-t'), sp = b.querySelectorAll('span'), lab = sp[sp.length - 1];
+      if (t === 'foco') { b.className = S.enfoque ? 'on' : ''; lab.textContent = S.enfoque ? 'Salir de Focus' : 'Full Focus'; }
+      if (t === 'full') { var f = !!document.fullscreenElement; b.className = f ? 'on' : ''; lab.textContent = f ? 'Salir de pantalla' : 'Pantalla completa'; }
+      if (t === 'son') { b.className = S.sonido ? 'on' : 'off'; lab.textContent = S.sonido ? 'Alertas ON' : 'Alertas OFF'; }
+      if (t === 'notas') b.className = S.notasAbiertas ? 'on' : '';
+    });
+    pintaSalidas();
+  }
+  function bindTools(){
+    var w = el('mse-tools'); if (!w) return;
+    Array.prototype.forEach.call(w.querySelectorAll('button'), function(b){
+      b.onclick = function(){
+        var t = b.getAttribute('data-t');
+        if (t === 'foco') enfoque(!S.enfoque);
+        if (t === 'full') pantallaCompleta();
+        if (t === 'son') { S.sonido = !S.sonido; LS.set('mse_sonido', S.sonido ? '1' : '0'); pintaTools(); if (S.sonido) SND.aviso(); toast(S.sonido ? 'Alertas de sonido activadas' : 'Alertas de sonido desactivadas'); }
+        if (t === 'notas') toggleNotas();
+      };
+    });
+    pintaTools();
+  }
+  function pintaSalidas(){
+    var n = S.salidas || 0, a = el('mse-salidas'), b = el('mse-away');
+    if (a) { a.className = 'mse-salidas' + (n ? ' show' : ''); a.textContent = n ? 'Salidas de la ventana en este intento: ' + n : ''; }
+    if (b) b.textContent = n ? 'Salidas registradas en este intento: ' + n : '';
+  }
+
+  /* --- Confeti al terminar --- */
+  function confeti(n){
+    try {
+      var cv = document.createElement('canvas'); cv.className = 'mse-confeti'; root.appendChild(cv);
+      var cx = cv.getContext('2d'); cv.width = window.innerWidth; cv.height = window.innerHeight;
+      var col = ['#EF4150','#C8A84B','#22B573','#38bdf8','#ffffff','#f97316'];
+      var P = []; for (var i = 0; i < (n || 140); i++) P.push({ x:Math.random() * cv.width, y:-Math.random() * cv.height * .5, r:Math.random() * 7 + 4, d:Math.random() * 3 + 1.5, c:col[i % col.length], t:Math.random() * 10, ts:Math.random() * .1 + .05 });
+      var fr = 0;
+      (function draw(){
+        cx.clearRect(0, 0, cv.width, cv.height);
+        P.forEach(function(p){ p.t += p.ts; p.y += p.d + 1; p.x += Math.sin(fr * .02 + p.r) * .9; cx.fillStyle = p.c; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.t); cx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); cx.restore(); });
+        if (++fr < 260) requestAnimationFrame(draw); else cv.remove();
+      })();
+    } catch(e){}
+  }
+
+  /* --- Video de revisión (Bunny / YouTube) por examen --- */
+  function vidSrc(v){
+    v = String(v || '').trim(); var m = v.match(/src=["']([^"']+)["']/i); if (m) v = m[1];
+    v = v.replace(/&amp;/g, '&');
+    if (/^https:\/\/(iframe|player)\.mediadelivery\.net\/(embed|play)\//.test(v)) return v.replace('/play/', '/embed/');
+    var y = v.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([\w-]{6,})/); if (y) return 'https://www.youtube-nocookie.com/embed/' + y[1];
+    return '';
+  }
+  function exInfo(id){ return (S.catList || []).filter(function(e){ return e.examId === id; })[0] || null; }
+  function videoHTML(ex, abierto){
+    var src = ex && vidSrc(ex.videoRevision); if (!src) return '';
+    return '<div class="mse-box"><div class="mse-boxh"><div><h4>Revisión del examen con el profesor</h4><small>Velo después de tu simulacro para entender cada pregunta.</small></div>' +
+      '<span class="mse-row"><span class="mse-ok-tag">Disponible</span><button class="mse-btn mse-btn-ghost mse-btn-sm" type="button" data-vid="' + esc(src) + '">' + (abierto ? 'Ver video' : 'Ver video') + '</button></span></div><div class="mse-vidslot"></div></div>';
+  }
+  function bindVideo(scope){
+    Array.prototype.forEach.call((scope || $view).querySelectorAll('[data-vid]'), function(b){
+      b.onclick = function(){
+        var slot = b.closest('.mse-box').querySelector('.mse-vidslot');
+        if (slot.innerHTML) { slot.innerHTML = ''; b.textContent = 'Ver video'; return; }
+        var u = b.getAttribute('data-vid'); u += (u.indexOf('?') < 0 ? '?' : '&') + 'autoplay=true&responsive=true';
+        slot.innerHTML = '<div class="mse-vid"><iframe src="' + esc(u) + '" loading="lazy" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe></div>';
+        b.textContent = 'Ocultar video';
+      };
+    });
+  }
+
+  /* --- Antes de iniciar: checklist, progreso del curso y recomendaciones --- */
+  var PRE = [
+    ['Tengo buena conexión a internet', 'Mantendré una conexión estable durante el intento.'],
+    ['Lo haré de forma individual y honesta', 'Respeto la integridad académica del curso.'],
+    ['MedStudents y el Dr. Abdi son los mejores', 'Sí, esto cuenta como energía positiva.']
+  ];
+  var PASOS = ['Vi la clase del Dr. Abdi', 'Leí el libro y estudié mis notas', 'Respondí el examen de cada tema'];
+  function preOk(){ try { return sessionStorage.getItem('mse_pre_ok') === '1'; } catch(e){ return false; } }
+  function chkHTML(txt, sub, on, cls, k){
+    return '<label class="mse-chk ' + (cls || '') + (on ? ' on' : '') + '" data-k="' + k + '"><input type="checkbox"' + (on ? ' checked' : '') + '><i>' + (on ? '&#10003;' : '') + '</i><span><b>' + esc(txt) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</span></label>';
+  }
+  function preHTML(ex){
+    var ok = preOk(), pasos = (LS.get('mse_pasos_' + ex.examId, '') || '').split(',');
+    var h = '';
+    if (!ok) {
+      h += '<div class="mse-pre" id="mse-pre"><h4>Antes de iniciar</h4><small>Marca las 3 casillas para desbloquear el simulacro.</small>';
+      PRE.forEach(function(p, i){ h += chkHTML(p[0], p[1], false, 'pre', 'p' + i); });
+      h += '</div>';
+    }
+    h += '<div class="mse-box"><h4>Progreso de tu estudio</h4><small>Se guarda en este dispositivo.</small><div class="mse-steps">';
+    PASOS.forEach(function(p, i){ h += chkHTML(String.fromCharCode(65 + i) + ') ' + p, '', pasos.indexOf(String(i)) >= 0, 'mse-step', 's' + i); });
+    h += '</div></div>';
+    h += '<div class="mse-box"><div class="mse-boxh"><h4>Recomendaciones para el simulacro</h4><button class="mse-btn mse-btn-ghost mse-btn-sm" type="button" id="mse-recs-b">Ver</button></div><ul id="mse-recs" style="display:none">' +
+      '<li>Respeta el tiempo de cada pregunta: el examen real tiene tiempo límite y te estás preparando para eso.</li>' +
+      '<li>Si no sabes la respuesta, no la contestes al azar. Márcala como duda, lee mi retroalimentación y búscala en tu libro.</li>' +
+      '<li>Activa Full Focus o pantalla completa y no salgas de la ventana: cada salida queda registrada.</li>' +
+      '<li>Usa Mis apuntes para anotar lo que quieras repasar después.</li>' +
+      '<li><b>No compartas los simulacros</b> con personas que no sean parte del curso.</li></ul></div>';
+    return h;
+  }
+  function bindPre(ex){
+    var btn = el('mse-start');
+    function sync(){
+      var pre = $view.querySelectorAll('.mse-chk.pre'), todos = true;
+      Array.prototype.forEach.call(pre, function(l){ if (!/\bon\b/.test(l.className)) todos = false; });
+      if (btn) btn.disabled = pre.length ? !todos : false;
+      if (pre.length && todos) { try { sessionStorage.setItem('mse_pre_ok', '1'); } catch(e){} SND.inicio(); toast('Listo. Ya puedes comenzar.', 'okt'); }
+    }
+    Array.prototype.forEach.call($view.querySelectorAll('.mse-chk'), function(l){
+      l.onclick = function(e){
+        e.preventDefault();
+        var on = !/\bon\b/.test(l.className); l.className = l.className.replace(/\s*\bon\b/g, '') + (on ? ' on' : ''); l.querySelector('i').innerHTML = on ? '&#10003;' : '';
+        if (/mse-step/.test(l.className)) {
+          var sel = []; Array.prototype.forEach.call($view.querySelectorAll('.mse-step'), function(x, i){ if (/\bon\b/.test(x.className)) sel.push(i); });
+          LS.set('mse_pasos_' + ex.examId, sel.join(','));
+        } else sync();
+      };
+    });
+    el('mse-recs-b').onclick = function(){ var u = el('mse-recs'), o = u.style.display === 'none'; u.style.display = o ? '' : 'none'; this.textContent = o ? 'Ocultar' : 'Ver'; };
+    if ($view.querySelectorAll('.mse-chk.pre').length && btn) btn.disabled = true;
+  }
+
+  /* --- Alertas del tiempo total (10, 5 y 1 minuto) --- */
+  function alertaTiempo(left){
+    S.alertas = S.alertas || {};
+    var m = Math.ceil(left / 60000);
+    if (left <= 600000 && left > 590000 && !S.alertas.a10) { S.alertas.a10 = 1; SND.aviso(); vibra([120]); toast('Quedan 10 minutos. Revisa tu ritmo.', 'warn', 5000); }
+    if (left <= 300000 && left > 290000 && !S.alertas.a5) { S.alertas.a5 = 1; SND.urgente(); vibra([150, 80, 150]); toast('Quedan 5 minutos.', 'warn', 5000); }
+    if (left <= 60000 && left > 50000 && !S.alertas.a1) { S.alertas.a1 = 1; SND.alarma(); vibra([200, 100, 200, 100, 200]); toast('Queda 1 minuto.', 'danger', 5000); }
+    return m;
+  }
 
   /* ================= VISTAS ================= */
   function setUser(u){
@@ -754,7 +1042,7 @@
     $view.innerHTML = '<div class="mse-spin"></div>';
     api({ action:'CATALOGO', clave:CFG.CLAVE, email:S.user.email }).then(function(r){
       if (!r.ok) return viewError(r.error);
-      var list = r.examenes, nom = (S.user.nombre || '').split(/\s+/)[0] || '';
+      var list = r.examenes, nom = (S.user.nombre || '').split(/\s+/)[0] || ''; S.catList = list;
       var hechos = list.filter(function(e){ return e.mio; }), prom = hechos.length ? Math.round(hechos.reduce(function(a, e){ return a + (+e.mio.mejor || 0); }, 0) / hechos.length) : null;
       var html = '<div class="mse-glass mse-card mse-hero"><div class="mse-wmlogo" style="left:30%;width:min(420px,60%)"></div><div style="position:relative;z-index:2"><div class="mse-kicker">' + esc(r.materia || CFG.MATERIA) + ' · Simulacros</div>' +
         '<h1 class="mse-h1" style="margin-top:10px">' + (nom ? 'Hola, <em>' + esc(nom) + '</em>.<br>' : '') + 'Hoy toca practicar.</h1><p class="mse-p" style="max-width:520px">' +
@@ -1003,13 +1291,15 @@
       '<div class="mse-kicker" style="margin:22px 0 10px">¿Cómo quieres responder?</div><div class="mse-modes">' + modos + '</div>' +
       '<div class="mse-say mse-doc mse-doc-lg"><img alt="" draggable="false" src="' + foto() + '"><div><div class="mse-who">' + esc(CFG.INSTRUCTOR) + '</div><p class="mse-p" style="margin:0;color:#F4F7FB">Lee con calma, razona cada opción y revisa mi retroalimentación antes de avanzar. Si quieres, antes de responder marca si estás seguro o tienes duda: así detectamos qué conceptos necesitas reforzar.</p></div></div>' +
       (CFG.BIBLIOGRAFIA ? '<div class="mse-biblio"><span>Bibliografía oficial</span>' + esc(CFG.BIBLIOGRAFIA) + '</div>' : '') +
+      videoHTML(ex) + preHTML(ex) +
       '<div style="margin-top:16px">' + stamp() + '</div>' +
       '<div class="mse-row" style="margin-top:22px"><button class="mse-btn" id="mse-start">Comenzar simulacro</button>' +
       (CFG.EXAM_ID ? '' : '<button class="mse-btn mse-btn-ghost" id="mse-back">Volver</button>') + '</div></div>';
     Array.prototype.forEach.call($view.querySelectorAll('.mse-mode'), function(b){
       b.onclick = function(){ setModo(b.getAttribute('data-m')); Array.prototype.forEach.call($view.querySelectorAll('.mse-mode'), function(x){ x.className = 'mse-mode' + (x === b ? ' on' : ''); }); };
     });
-    el('mse-start').onclick = function(){ start(ex.examId); };
+    el('mse-start').onclick = function(){ if (this.disabled) return; start(ex.examId); };
+    bindPre(ex); bindVideo();
     if (el('mse-back')) el('mse-back').onclick = function(){ cierraRecu(); viewCatalog(); };
     cierraRecu(); recordarExamen(ex);
   }
@@ -1019,7 +1309,8 @@
     $view.innerHTML = '<div class="mse-spin"></div>';
     api({ action:'INICIAR', clave:CFG.CLAVE, examId:examId, soloQids:soloQids || null, email:S.user.email, nombre:S.user.nombre, dispositivo:navigator.userAgent }).then(function(r){
       if (!r.ok) return viewError(r.error);
-      S.attempt = r.attemptId; S.exam = r.examen; S.answered = 0; S.aciertos = 0; S.streak = 0; S.bestStreak = 0; S.marks = [];
+      S.attempt = r.attemptId; S.exam = r.examen; S.answered = 0; S.aciertos = 0; S.streak = 0; S.bestStreak = 0; S.marks = []; S.salidas = 0; S.alertas = {}; S.t0 = Date.now();
+      modoExamen(true); cargaNotas(); SND.inicio();
       buildWatermark();
       if (S.exam.tiempoMin > 0) startTimer(S.exam.tiempoMin);
       showQ(r.pregunta);
@@ -1031,7 +1322,8 @@
     clearInterval(S.timerId);
     S.timerId = setInterval(function(){
       var left = Math.max(0, S.timerEnd - Date.now()), t = el('mse-timer');
-      if (t) { var m = Math.floor(left/60000), s = Math.floor(left%60000/1000); t.textContent = m + ':' + (s<10?'0':'') + s; t.className = 'mse-timer' + (left < 300000 ? ' low' : ''); }
+      if (t) { var m = Math.floor(left/60000), s = Math.floor(left%60000/1000); t.textContent = m + ':' + (s<10?'0':'') + s; t.className = 'mse-timer' + (left <= 60000 ? ' danger' : left <= 300000 ? ' low' : left <= 600000 ? ' warn' : ''); }
+      alertaTiempo(left);
       if (left <= 0) { clearInterval(S.timerId); finish(); }
     }, 1000);
   }
@@ -1048,7 +1340,7 @@
   }
 
   function showQ(q){
-    S.q = q; S.locked = false; S.qShownAt = Date.now(); S.focusLost = 0; S.pending = null;
+    S.q = q; S.locked = false; S.qShownAt = Date.now(); S.focusLost = 0; S.pending = null; S.sonado = false; S.ticQ = false;
     var opts = '';
     q.opciones.forEach(function(o, i){ opts += '<button class="mse-opt" data-i="' + i + '"><span class="mse-l">' + LET[i] + '</span><span class="mse-ot">' + esc(o) + '</span><span class="mse-ico" aria-hidden="true"></span><span class="mse-x" aria-hidden="true"></span></button>'; });
     var R = 44, L = (2 * Math.PI * R).toFixed(2);
@@ -1065,6 +1357,7 @@
         '<div class="mse-railmap"><div class="mse-raillbl">Mapa del examen</div>' + dotsHTML(q) + '</div>' +
         '<div class="mse-railbtns"><button data-a="reiniciar"><i>&#8635;</i>Reiniciar examen</button><button data-a="terminar"><i>&#9632;</i>Salir y ver resultados</button>' +
           (CFG.EXAM_ID ? '' : '<button data-a="menu"><i>&#8962;</i>Menú principal</button>') + '</div>' +
+        toolsHTML() +
       '</aside>' +
       '<section class="mse-glass mse-card mse-sec mse-qcard"><div class="mse-wmlogo"></div>' +
       '<div class="mse-qhead"><span class="mse-row">' + (q.motiv ? '<span class="mse-chipq mse-chipm">Pausa para ti · no cuenta en tu calificación</span>' : '<span class="mse-chipq"><em>' + (q.num || q.pos) + '</em>' + (S.exam.repaso ? 'REPASO · ' : '') + 'de ' + qT(q) + '</span>') +
@@ -1097,14 +1390,14 @@
     coach(q.pos === 1 ? 'Vamos con todo. ' + pick1(TIPS) : pick1(TIPS));
     kpis();
     showMode();
-    startQTimer();
-    if (q.pos > 1 && root.scrollIntoView) { var r0 = root.getBoundingClientRect(); if (r0.top < -40) root.scrollIntoView({ behavior:'smooth', block:'start' }); }
+    startQTimer(); bindTools();
+    if (q.pos > 1 && !S.enfoque && root.scrollIntoView) { var r0 = root.getBoundingClientRect(); if (r0.top < -40) root.scrollIntoView({ behavior:'smooth', block:'start' }); }
   }
 
   /* ===== Reiniciar / salir / menú principal ===== */
   function cortarExamen(){
     clearInterval(S.timerId); clearInterval(S.qTimer);
-    S.attempt = null; S.q = null; hide(false);
+    S.attempt = null; S.q = null; hide(false); modoExamen(false);
   }
   function preguntar(titulo, texto, okTxt, fn){
     var o = document.createElement('div'); o.className = 'mse-ask';
@@ -1198,7 +1491,7 @@
       if (!t) return clearInterval(S.qTimer);
       t.textContent = Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2);
       c.style.strokeDashoffset = ((+c.getAttribute('stroke-dasharray') || 62.83) * (1 - left / tot)).toFixed(2);
-      var low = left <= 10; w.className = 'mse-qt' + (low ? ' low' : ''); c.style.stroke = low ? '#EF4150' : '#C8A84B';
+      var low = left <= 10; if (low && left > 0 && !S.ticQ && !S.locked) { S.ticQ = true; SND.tic(); vibra(40); } w.className = 'mse-qt' + (low ? ' low' : ''); c.style.stroke = low ? '#EF4150' : '#C8A84B';
       if (left <= 0) { clearInterval(S.qTimer); if (!S.locked) { if (S.pending) answer(S.pending.i, S.pending.btn, ''); else answer(-1, null); } }
     }
     tick(); S.qTimer = setInterval(tick, 250);
@@ -1226,6 +1519,7 @@
         (q.motiv ? (ok ? 'Exacto, sigue así' : 'Piénsalo de esta forma') : ok ? 'Correcto' : (i < 0 ? 'Se acabó el tiempo' : 'No es la correcta')) + '</h4></div><span class="mse-badge">' + (ok ? '&#10003;' : '&#10005;') + '</span></div>' +
         '<div class="mse-fbb"><div class="mse-loadline"><i></i><i></i><i></i></div></div>';
       coach(ok ? pick1(BIEN) : pick1(MAL), ok ? 'ok' : 'bad');
+      if (!q.motiv) sonidoRes(ok);
     }).catch(function(){});
   }
 
@@ -1266,6 +1560,7 @@
           '</div>';
         Array.prototype.forEach.call(bs, function(b){ var ic = b.querySelector('.mse-ico'); if (ic) ic.innerHTML = /ok/.test(b.className) ? '&#10003;' : (/bad/.test(b.className) ? '&#10005;' : ''); });
         coach(fb.correcta ? pick1(BIEN) : pick1(MAL), fb.correcta ? 'ok' : 'bad');
+        if (!M) sonidoRes(!!fb.correcta);
         kpis();
         setTimeout(function(){ if (box.scrollIntoView) box.scrollIntoView({ behavior:'smooth', block:'nearest' }); }, 120);
       } else if (qi >= 0) S.marks[qi] = 'done';
@@ -1288,7 +1583,7 @@
     clearInterval(S.timerId); clearInterval(S.qTimer);
     $view.innerHTML = '<div class="mse-spin"></div>';
     api({ action:'TERMINAR', attemptId:S.attempt }).then(function(r){
-      S.attempt = null; hide(false); S.panelViejo = true;
+      S.attempt = null; hide(false); S.panelViejo = true; modoExamen(false);
       if (!r.ok) return viewError(r.error);
       var R = r.resultado, C = 2 * Math.PI * 78, off = C * (1 - R.pct / 100);
       var mm = Math.floor(R.duracionSeg/60), ss = R.duracionSeg % 60;
@@ -1302,11 +1597,16 @@
         '<div class="mse-stats"><div class="mse-stat"><b>' + R.aciertos + '/' + R.total + '</b><span>Aciertos</span></div>' +
         '<div class="mse-stat"><b>' + mm + ':' + (ss<10?'0':'') + ss + '</b><span>Tiempo total</span></div>' +
         '<div class="mse-stat"><b>' + R.promedioSegPregunta + ' s</b><span>Por pregunta</span></div>' +
-        '<div class="mse-stat"><b>' + (S.bestStreak || 0) + '</b><span>Mejor racha</span></div></div></div></div>' +
+        '<div class="mse-stat"><b>' + (S.bestStreak || 0) + '</b><span>Mejor racha</span></div>' +
+        '<div class="mse-stat"><b>' + (S.salidas || 0) + '</b><span>Salidas de ventana</span></div></div>' +
+        (S.exam.tiempoMin > 0 ? '<div style="margin-top:14px"><div class="mse-kicker" style="font-size:11px">Tiempo utilizado: ' + Math.min(100, Math.round(R.duracionSeg / (S.exam.tiempoMin * 60) * 100)) + '% del límite</div><div class="mse-tbar2"><i id="mse-tbar2" data-w="' + Math.min(100, Math.round(R.duracionSeg / (S.exam.tiempoMin * 60) * 100)) + '"></i></div></div>' : '') +
+        (S.salidas ? '<div class="mse-warnres">Se registraron <b>' + S.salidas + '</b> salida' + (S.salidas > 1 ? 's' : '') + ' de la ventana durante el examen. En el examen real no podrás salir: practica tu próximo simulacro sin salidas.</div>' : '') +
+        '</div></div>' +
         '<div class="mse-row" style="margin-top:22px">' +
         (R.falladas.length ? '<button class="mse-btn" id="mse-repaso">Repasar mis errores (' + R.falladas.length + ')</button>' : '') +
         '<button class="mse-btn' + (R.falladas.length ? ' mse-btn-ghost' : '') + '" id="mse-again">' + (R.repaso ? 'Simulacro completo' : 'Intentar de nuevo') + '</button>' +
-        (CFG.EXAM_ID ? '' : '<button class="mse-btn mse-btn-ghost" id="mse-cat">Otros simulacros</button>') + '</div></div>';
+        (CFG.EXAM_ID ? '' : '<button class="mse-btn mse-btn-ghost" id="mse-cat">Otros simulacros</button>') + '</div>' +
+        videoHTML(exInfo(S.lastExam)) + '<div class="mse-ext" style="justify-content:flex-start">' + contactoHTML(true) + '</div></div>';
       if (R.seguridad) {
         var SG = R.seguridad, tot = SG.seguro.total + SG.duda.total + SG.adivina.total;
         var segMal = SG.seguro.total - SG.seguro.ok;
@@ -1336,7 +1636,8 @@
         html += '</div>';
       }
       $view.innerHTML = html;
-      setTimeout(function(){ var arc = el('mse-arc'); if (arc) arc.style.strokeDashoffset = off; }, 60);
+      setTimeout(function(){ var arc = el('mse-arc'); if (arc) arc.style.strokeDashoffset = off; var tb = el('mse-tbar2'); if (tb) tb.style.width = tb.getAttribute('data-w') + '%'; }, 60);
+      bindVideo(); SND.fin(); if (R.pct >= 60) confeti(R.pct >= 85 ? 200 : 120);
       if (el('mse-repaso')) el('mse-repaso').onclick = function(){ start(S.lastExam, R.falladas.map(function(f){ return f.qid; })); };
       el('mse-again').onclick = function(){ start(S.lastExam); };
       if (el('mse-cat')) el('mse-cat').onclick = viewCatalog;
